@@ -101,7 +101,7 @@ Defaults below come from `quirky-persona.config.json` (algorithm settings) and `
 | `quirkyTemplates` | 2 strings | Shared quirky shapes. May be empty. |
 | `locale` | `{ id, label }` | Ignored by the algorithm. The example site uses `label`. |
 
-English has one pattern per slugger title family (`history`, `comparison`, `connection`, `recipe`, `review`, `howto`, `list`, `explainer`, `opinion`, `news`, `portrait`, `place`, `nature`, `science`, `culture`, `society`, `statistics`, `sport`, `objects`, `food`, `health`, `tech`, `comfort`, `personal`, `essentials`, `tips`) plus `default`, which has no triggers. Do not treat German or Spanish lengths as part of the contract. One pattern in every shipped pack has an empty `triggers` array.
+English has one pattern per slugger title family (`history`, `comparison`, `connection`, `recipe`, `review`, `howto`, `list`, `explainer`, `opinion`, `news`, `portrait`, `place`, `nature`, `science`, `culture`, `society`, `statistics`, `sport`, `objects`, `food`, `health`, `tech`, `comfort`, `personal`, `essentials`, `tips`, `method`, `finding`, `survey`, `case`, `definition`) plus `default`, which has no triggers. Do not treat German or Spanish lengths as part of the contract. One pattern in every shipped pack has an empty `triggers` array.
 
 ### 1.3 Normalisation of shared lists
 
@@ -130,7 +130,8 @@ English has one pattern per slugger title family (`history`, `comparison`, `conn
   verbs?, quirkyVerbs?,
   objects?, quirkyObjects?,
   voices?, quirkyVoices?,
-  numbered?                 present only when the source value is true
+  numbered?,                present only when the source value is true
+  outranksCount?            present only when the source value is true
 }
 ```
 
@@ -218,7 +219,7 @@ usedFallback = no pattern has score > minScore
 ```
 
 - Not fallback: candidates are patterns with `score > minScore` and `score >= bestScore * spread`. `share = score / sum(scores)`. Walk candidates in pattern order, subtracting `share` from `chance('|pattern')`. The first candidate that crosses zero wins. If none does, the last candidate wins.
-- A count token is a folded token of an entry in `config.numbers` (`asStrings`, then `tokenize` and `fold`). When the query has one and at least one pattern has `numbered === true`, those patterns score `1` and they are the only candidates. `share` is even. `pick(candidates, '|pattern')`. `usedFallback` is false. `explain().score` is `1`. `minScore` and `patternSpread` do not apply to this choice. Other patterns keep the cosine they scored, so `scores` still shows them under the numbered pattern. The English list is `2`, `3`, `5`, `two`, `three`, `five`, `42`.
+- A count token is a folded token of an entry in `config.numbers` (`asStrings`, then `tokenize` and `fold`). When the query has one, the claimers are the patterns with `outranksCount === true` and `score > minScore`. If there is at least one claimer, the count does not select a numbered pattern. Only the claimers compete, by the normal rule above: candidates are claimers with `score >= (best claimer score) * spread`, `share = score / sum(candidate scores)`, walked in pattern order against `chance('|pattern')`. `explain().score` is the chosen claimer's cosine, and `usedFallback` is false. Other patterns keep their cosine in `scores`. English `howto` (`guide`, `beginners`, `step`, `master`, `started`), German `howto` and Spanish `howto` carry the flag, so `How to Master Lemurs in 3 Easy Steps` is `howto` and not `list`. `easy` is a `tips` trigger, and it cannot take that title because `tips` is not a claimer. With no claimer, the next rule applies. When the query has a count token and at least one pattern has `numbered === true`, those patterns score `1` and they are the only candidates. `share` is even. `pick(candidates, '|pattern')`. `usedFallback` is false. `explain().score` is `1`. `minScore` and `patternSpread` do not apply to this choice. Other patterns keep the cosine they scored, so `scores` still shows them under the numbered pattern. The English list is `2`, `3`, `5`, `two`, `three`, `five`, `42`.
 - Fallback: candidates are the patterns with empty `triggers`, or `patterns[0]` when every pattern has triggers. `share` is even. `pick(candidates, '|pattern')`.
 - `explain().score` is `0` on fallback, otherwise the chosen pattern's cosine.
 
@@ -282,7 +283,7 @@ instruction = capitalise(fill(template, values))
 10. Language packs and `options.config` cannot change the salt strings, the hash, or `fold`. Those live in `index.js`.
 11. A title whose content tokens match no trigger above `minScore`, and which has no count claimed by a numbered pattern, uses a trigger-less pattern when one exists. `usedFallback` is true and `score` is 0.
 12. The title is not copied into the instruction unless a list entry contains those words.
-13. A folded token of `config.numbers` selects every pattern with `numbered === true`. The chosen score is `1` and `usedFallback` is false. Any other token, including `101` and `1920`, is an ordinary term.
+13. A folded token of `config.numbers` selects every pattern with `numbered === true`, unless a pattern with `outranksCount === true` scores above `minScore` on the same title. In that case only those patterns compete, and the chosen score is their cosine. Otherwise the chosen score is `1` and `usedFallback` is false. Any other token, including `101` and `1920`, is an ordinary term. A value of `outranksCount` other than `true` (`"yes"`, `1`) is dropped, as for `numbered`.
 
 ## 8. Tests that lock the contract
 
@@ -292,6 +293,7 @@ instruction = capitalise(fill(template, values))
 - The default English history title, with no seed, with `{ quirks: true, seed: 2 }`, and `explain` seed `demo`.
 - The lemur paragraph, which matches no trigger: persona Reporter with no seed, Footnote with `{ quirks: true, seed: 2 }`, and the `default` pattern with seed `demo`.
 - `The History of Lemurs`, `How Do Lemurs and Geometry Compare?`, `A Beginner's Guide to Lemurs`, and `A short account of lemurs through the years` at `patternSpread` 1.
+- Titles with a count and a how-to word (`How to Master Lemurs in 3 Easy Steps`, `Lemurs in Two Easy Steps`, `3 Easy Steps to Getting Started with Lemurs`) select `howto` with persona Instructor, 100 seeds of `Lemurs in 3 Easy Steps` never select `tips`, and `5 Tips for Lemurs` and `Top 5 Lemurs Picks` still select `list`. German and Spanish equivalents select `howto`. A custom pattern with `outranksCount: true` claims a counted title, and one without it, or with a value other than `true`, does not.
 - `Die Geschichte von Lemuren` and `La historia de los lémures` select `history`. `Lemuren Vergleich` and `Comparación de lémures` select `comparison`.
 - Quirk factor 0 never returns a quirky-only voice id from the English shared voices (200 seeds on the unmatched lemur paragraph).
 - Quirk factor 1 over 300 seeds of that paragraph hits both a shared plain voice id and a shared quirky voice id, and at least 150 distinct instructions.

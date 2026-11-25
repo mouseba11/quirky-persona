@@ -150,7 +150,7 @@
     },
     {
       "id": "review",
-      "triggers": ["review", "verdict", "worth", "pros", "cons", "hype"],
+      "triggers": ["review", "verdict", "worth", "pros", "cons", "hype", "rating", "tested"],
       "manners": ["directly", "plainly", "briefly"],
       "verbs": ["judge", "weigh", "deliver"],
       "objects": ["the verdict this title asks for", "the claim this title tests"],
@@ -165,6 +165,7 @@
     },
     {
       "id": "howto",
+      "outranksCount": true,
       "triggers": ["guide", "beginners", "step", "master", "started"],
       "manners": ["clearly", "plainly", "patiently"],
       "verbs": ["teach", "lay out", "walk through"],
@@ -286,7 +287,7 @@
     },
     {
       "id": "science",
-      "triggers": ["theory", "principles", "mechanics", "model"],
+      "triggers": ["theory", "principles", "mechanics", "model", "mechanism", "experiment", "process"],
       "manners": ["clearly", "plainly", "carefully"],
       "verbs": ["derive", "set out", "state"],
       "objects": ["the principle this title names"],
@@ -301,7 +302,7 @@
     },
     {
       "id": "culture",
-      "triggers": ["culture", "cultural", "meaning"],
+      "triggers": ["culture", "cultural"],
       "manners": ["carefully", "plainly", "clearly"],
       "verbs": ["interpret", "place", "read"],
       "objects": ["the custom this title names"],
@@ -331,7 +332,7 @@
     },
     {
       "id": "statistics",
-      "triggers": ["statistics", "statistical", "figures", "numbers", "counting"],
+      "triggers": ["statistics", "statistical", "figures", "numbers", "counting", "measurement", "quantitative"],
       "manners": ["plainly", "carefully", "briefly"],
       "verbs": ["count", "read", "qualify"],
       "objects": ["the figures this title cites"],
@@ -451,7 +452,7 @@
     },
     {
       "id": "essentials",
-      "triggers": ["essentials", "primer", "basics", "101"],
+      "triggers": ["essentials", "primer", "basics", "101", "introduction", "overview"],
       "manners": ["briefly", "plainly", "clearly"],
       "verbs": ["set out", "gather", "distil"],
       "objects": ["what this title says is essential"],
@@ -472,6 +473,81 @@
       "objects": ["the practical points this title names"],
       "voices": [
         { "id": "advisor", "name": "Advisor", "phrase": "as a practical advisor" }
+      ],
+      "templates": [
+        "{manner} {verb} {object} {voice}",
+        "{verb} {object} {manner} and {voice}"
+      ],
+      "quirkyTemplates": ["{manner} {verb} {object}, {voice}"]
+    },
+    {
+      "id": "method",
+      "triggers": ["method", "protocol", "measuring"],
+      "manners": ["precisely", "carefully", "plainly"],
+      "verbs": ["describe", "set out", "specify"],
+      "objects": ["the procedure this title describes"],
+      "voices": [
+        { "id": "methodologist", "name": "Methodologist", "phrase": "as a careful methodologist" }
+      ],
+      "templates": [
+        "{manner} {verb} {object} {voice}",
+        "{verb} {object} {manner} and {voice}"
+      ],
+      "quirkyTemplates": ["{manner} {verb} {object}, {voice}"]
+    },
+    {
+      "id": "finding",
+      "triggers": ["findings", "results", "evidence", "found", "outcome"],
+      "manners": ["plainly", "carefully", "briefly"],
+      "verbs": ["report", "summarise", "set out"],
+      "objects": ["the findings this title reports"],
+      "voices": [
+        { "id": "researcher", "name": "Researcher", "phrase": "as a careful researcher" }
+      ],
+      "templates": [
+        "{manner} {verb} {object} {voice}",
+        "{verb} {object} {manner} and {voice}"
+      ],
+      "quirkyTemplates": ["{manner} {verb} {object}, {voice}"]
+    },
+    {
+      "id": "survey",
+      "triggers": ["survey", "surveying", "literature", "published", "scholarly"],
+      "manners": ["carefully", "plainly", "clearly"],
+      "verbs": ["survey", "summarise", "map"],
+      "objects": ["the literature this title surveys"],
+      "voices": [
+        { "id": "scholar", "name": "Scholar", "phrase": "as a scholarly reviewer" }
+      ],
+      "templates": [
+        "{manner} {verb} {object} {voice}",
+        "{verb} {object} {manner} and {voice}"
+      ],
+      "quirkyTemplates": ["{manner} {verb} {object}, {voice}"]
+    },
+    {
+      "id": "case",
+      "triggers": ["clinical", "presentation", "diagnosis", "prognosis"],
+      "manners": ["plainly", "carefully", "briefly"],
+      "verbs": ["present", "write up", "describe"],
+      "objects": ["the case this title presents"],
+      "voices": [
+        { "id": "clinician", "name": "Clinician", "phrase": "as a careful clinician" }
+      ],
+      "templates": [
+        "{manner} {verb} {object} {voice}",
+        "{verb} {object} {manner} and {voice}"
+      ],
+      "quirkyTemplates": ["{manner} {verb} {object}, {voice}"]
+    },
+    {
+      "id": "definition",
+      "triggers": ["definition", "defining", "meaning", "means"],
+      "manners": ["plainly", "briefly", "clearly"],
+      "verbs": ["define", "explain", "pin down"],
+      "objects": ["the term this title defines"],
+      "voices": [
+        { "id": "lexicographer", "name": "Lexicographer", "phrase": "as a plain lexicographer" }
       ],
       "templates": [
         "{manner} {verb} {object} {voice}",

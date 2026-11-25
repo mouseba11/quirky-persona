@@ -223,7 +223,7 @@ quirkyPersona(title, { config: './my-persona.json' });
 | `quirkFactor` | `0.7` | In quirks mode, the chance (0 to 1) that the quirky lists are added. |
 | `stopWords` | see pack | Words dropped before scoring. Matched after the same light stemming as the title. |
 | `numbers` | see pack | The `{n}` strings. A title that contains one selects a pattern marked `numbered`. |
-| `patterns` | see pack | The stances. Each needs an `id`, a `triggers` array (empty for a generic fallback), and a non-empty `templates` array. Optional lists: `manners`, `verbs`, `objects`, `voices`, and the `quirky*` twins. `numbered: true` means a count in the title selects this pattern. |
+| `patterns` | see pack | The stances. Each needs an `id`, a `triggers` array (empty for a generic fallback), and a non-empty `templates` array. Optional lists: `manners`, `verbs`, `objects`, `voices`, and the `quirky*` twins. `numbered: true` means a count in the title selects this pattern. `outranksCount: true` means that when the title has a count and one of this pattern's triggers matches, the count does not select the numbered pattern, so a title such as `How to Master Lemurs in 3 Easy Steps` stays with `howto`. |
 | `manners` / `quirkyManners` | see pack | Shared adverbs for `{manner}`, used when a pattern does not bring its own. |
 | `verbs` / `quirkyVerbs` | see pack | Shared verbs for `{verb}`. |
 | `objects` / `quirkyObjects` | see pack | Shared noun phrases for `{object}`. |
@@ -247,7 +247,7 @@ Supplying `patterns` replaces the whole set and clears the shared templates unle
 }
 ```
 
-Triggers are the words that show up in that kind of title, not the subject (`lemur`, `geometry`). A user can rewrite the title and the match still holds as long as one of those words, or a light variant of it (`compared`, `guides`, `histories`), remains. The `numbers` list does the same job for a pattern marked `numbered`: `3 Things You Didn't Know About Lemurs` and `Two Things You Didn't Know About Lemurs` are lists, because those strings are what slugger writes for `{n}`. `Lemurs 101` stays with essentials. Patterns with an empty `triggers` array are the fallback.
+Triggers are the words that show up in that kind of title, not the subject (`lemur`, `geometry`). A user can rewrite the title and the match still holds as long as one of those words, or a light variant of it (`compared`, `guides`, `histories`), remains. The `numbers` list does the same job for a pattern marked `numbered`: `3 Things You Didn't Know About Lemurs` and `Two Things You Didn't Know About Lemurs` are lists, because those strings are what slugger writes for `{n}`. `Lemurs 101` stays with essentials. The exception is a how-to title with a count: `How to Master Lemurs in 3 Easy Steps` and `Lemurs in Two Easy Steps` match `step`, and `howto` is marked `outranksCount`, so they get the instructor. `5 Tips for Lemurs` and `Top 5 Lemurs Picks` have no how-to word and stay lists. Patterns with an empty `triggers` array are the fallback.
 
 ### Voices
 

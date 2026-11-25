@@ -101,7 +101,8 @@
     },
     {
       "id": "howto",
-      "triggers": ["dominar", "empezar", "guía"],
+      "outranksCount": true,
+      "triggers": ["dominar", "empezar", "guía", "paso"],
       "verbs": ["enseña", "expón"],
       "objects": ["los pasos que implica este título"],
       "voices": [
@@ -147,6 +148,56 @@
       "objects": ["lo que este título da por nuevo"],
       "voices": [
         { "id": "reportero-noticia", "name": "Reportero", "phrase": "en un informe neutro" }
+      ],
+      "templates": ["{verb} {object} {manner} y {voice}"]
+    },
+    {
+      "id": "method",
+      "triggers": ["metodo", "metodos", "protocolo", "midiendo"],
+      "verbs": ["describe", "expón"],
+      "objects": ["el método que nombra este título"],
+      "voices": [
+        { "id": "metodologo", "name": "Metodólogo", "phrase": "como un metodólogo cuidadoso" }
+      ],
+      "templates": ["{verb} {object} {manner} y {voice}"]
+    },
+    {
+      "id": "finding",
+      "triggers": ["hallazgos", "resultados", "pruebas", "encontro", "resultado"],
+      "verbs": ["informa", "resume"],
+      "objects": ["los hallazgos que cita este título"],
+      "voices": [
+        { "id": "investigador", "name": "Investigador", "phrase": "como un investigador cuidadoso" }
+      ],
+      "templates": ["{verb} {object} {manner} y {voice}"]
+    },
+    {
+      "id": "survey",
+      "triggers": ["panorama", "literatura", "repasando", "publicado"],
+      "verbs": ["resume", "ordena"],
+      "objects": ["la literatura que repasa este título"],
+      "voices": [
+        { "id": "revisor", "name": "Revisor", "phrase": "como un revisor académico" }
+      ],
+      "templates": ["{verb} {object} {manner} y {voice}"]
+    },
+    {
+      "id": "case",
+      "triggers": ["caso", "clinico", "clinica", "presentacion"],
+      "verbs": ["presenta", "describe"],
+      "objects": ["el caso que presenta este título"],
+      "voices": [
+        { "id": "clinico", "name": "Clínico", "phrase": "como un clínico cuidadoso" }
+      ],
+      "templates": ["{verb} {object} {manner} y {voice}"]
+    },
+    {
+      "id": "definition",
+      "triggers": ["significa", "definicion", "definiendo", "significado"],
+      "verbs": ["define", "explica"],
+      "objects": ["el término que define este título"],
+      "voices": [
+        { "id": "lexicografo", "name": "Lexicógrafo", "phrase": "como un lexicógrafo llano" }
       ],
       "templates": ["{verb} {object} {manner} y {voice}"]
     },

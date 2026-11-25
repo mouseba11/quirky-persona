@@ -461,4 +461,77 @@ assert.strictEqual(explain("7 Things You Didn't Know About Lemurs").usedFallback
 assert.strictEqual(explain('Lemurs 101').pattern, 'essentials');
 assert.strictEqual(explain('Lemurs in 1920').usedFallback, true);
 
+// A "how to ... in 3 easy steps" title has a count, and still gets the instructor. The howto pattern is
+// marked outranksCount, so a match on one of its triggers keeps the count from selecting the list.
+['How to Master Lemurs in 3 Easy Steps', 'Lemurs in Two Easy Steps', '3 Easy Steps to Getting Started with Lemurs',
+  'How to Get Started with Lemurs in 5 Steps', 'How to Pair Lemurs with Geometry in 3 Easy Steps'].forEach((title) => {
+  const steps = explain(title);
+  assert.strictEqual(steps.pattern, 'howto', title);
+  assert.strictEqual(steps.persona, 'Instructor', title);
+  assert.strictEqual(steps.usedFallback, false, title);
+  assert.ok(steps.score > 0 && steps.score < 1, `${title}: score ${steps.score}`);
+});
+// "easy" is a tips trigger. With a count, only the outranking pattern competes, so tips cannot take the title.
+for (let i = 0; i < 100; i++) {
+  assert.strictEqual(explain('Lemurs in 3 Easy Steps', { seed: 's' + i }).pattern, 'howto');
+}
+// Without a how-to word the count still selects the list, and without a count nothing changes.
+assert.strictEqual(explain('5 Tips for Lemurs').pattern, 'list');
+assert.strictEqual(explain('Top 5 Lemurs Picks').pattern, 'list');
+assert.strictEqual(explain('How to Master Lemurs').pattern, 'howto');
+assert.strictEqual(explain('How to Master Lemurs').score < 1, true);
+// German and Spanish titles that slugger writes for the same frame.
+assert.strictEqual(explain('Lemuren meistern in 3 einfachen Schritten', { lang: 'de' }).pattern, 'howto');
+assert.strictEqual(explain('3 einfache Schritte zum Einstieg in Lemuren', { lang: 'de' }).pattern, 'howto');
+assert.strictEqual(explain('Como dominar lemures en 3 sencillos pasos', { lang: 'es' }).pattern, 'howto');
+assert.strictEqual(explain('3 cosas que saber sobre lemures', { lang: 'es' }).pattern, 'list');
+// The scientific and academic title families quirky-slugger writes each have a stance.
+const academic = {
+  method: ['A Method for Lemurs', 'Lemurs: The Method', 'Measuring Lemurs', 'The Protocol for Lemurs', 'Methods in Lemurs'],
+  finding: ['The Findings on Lemurs', 'Lemurs: The Results', 'Evidence for Lemurs', 'What Was Found: Lemurs', 'Lemurs: The Outcome'],
+  survey: ['A Survey of Lemurs', 'Lemurs: The Literature', 'A Survey of the Literature on Lemurs', 'Lemurs: What Has Been Published', 'Surveying Lemurs'],
+  case: ['A Clinical Study of Lemurs', 'Lemurs: A Clinical Note', 'The Clinical Profile of Lemurs', 'Lemurs: Presentation and Course', 'Clinical Notes: Lemurs'],
+  opinion: ['The Case for Lemurs'],
+  definition: ['Lemurs: What It Means', 'Lemurs: A Definition', 'Defining Lemurs', 'The Meaning of Lemurs']
+};
+Object.entries(academic).forEach(([id, titles]) => {
+  titles.forEach((title) => {
+    for (let i = 0; i < 20; i++) assert.strictEqual(explain(title, { seed: 's' + i }).pattern, id, title);
+  });
+});
+assert.strictEqual(explain('A Clinical Study of Lemurs').persona, 'Clinician');
+assert.strictEqual(explain('Defining Lemurs').persona, 'Lexicographer');
+assert.strictEqual(explain('The Findings on Lemurs').persona, 'Researcher');
+assert.strictEqual(explain('A Survey of Lemurs').persona, 'Scholar');
+assert.strictEqual(explain('A Method for Lemurs').persona, 'Methodologist');
+// A product review is still a review, and a literature title is a survey.
+assert.strictEqual(explain('Lemurs Review', { config: { patternSpread: 1 } }).pattern, 'review');
+assert.strictEqual(explain('A Survey of the Literature on Lemurs', { config: { patternSpread: 1 } }).pattern, 'survey');
+assert.strictEqual(explain('Lemurs: Is It Worth It?', { config: { patternSpread: 1 } }).pattern, 'review');
+assert.strictEqual(explain('The Mechanism of Lemurs', { config: { patternSpread: 1 } }).pattern, 'science');
+assert.strictEqual(explain('Lemurs: A Quantitative Look', { config: { patternSpread: 1 } }).pattern, 'statistics');
+assert.strictEqual(explain('A Brief Introduction to Lemurs', { config: { patternSpread: 1 } }).pattern, 'essentials');
+// German and Spanish titles in the same families.
+assert.strictEqual(explain('Eine Fallstudie zu Lemuren', { lang: 'de' }).pattern, 'case');
+assert.strictEqual(explain('Lemuren: Die Ergebnisse', { lang: 'de' }).pattern, 'finding');
+assert.strictEqual(explain('Lemuren: Eine Definition', { lang: 'de' }).pattern, 'definition');
+assert.strictEqual(explain('Lemuren: Die Literatur', { lang: 'de' }).pattern, 'survey');
+assert.strictEqual(explain('Un estudio de caso sobre lemures', { lang: 'es' }).pattern, 'case');
+assert.strictEqual(explain('Lemures: Los resultados', { lang: 'es' }).pattern, 'finding');
+assert.strictEqual(explain('Definiendo lemures', { lang: 'es' }).pattern, 'definition');
+assert.strictEqual(explain('Un panorama de lemures', { lang: 'es' }).pattern, 'survey');
+// The flag is configurable: a custom pattern can opt in, and one that does not keeps the old behaviour.
+{
+  const cfg = (outranksCount) => ({
+    patterns: [
+      { id: 'steps', triggers: ['steps'], templates: ['{verb} {object} {voice}'], verbs: ['teach'], objects: ['the steps'], voices: [{ id: 'i', name: 'Instructor', phrase: 'as an instructor' }], outranksCount },
+      { id: 'counted', numbered: true, triggers: ['best'], templates: ['{verb} {object} {voice}'], verbs: ['rank'], objects: ['the items'], voices: [{ id: 'l', name: 'Lister', phrase: 'as a lister' }] },
+      { id: 'other', triggers: [], templates: ['{verb} {object} {voice}'], verbs: ['read'], objects: ['it'], voices: [{ id: 'o', name: 'Reader', phrase: 'as a reader' }] }
+    ]
+  });
+  assert.strictEqual(explain('Lemurs in 3 Steps', { config: cfg(true) }).pattern, 'steps');
+  assert.strictEqual(explain('Lemurs in 3 Steps', { config: cfg(undefined) }).pattern, 'counted');
+  assert.strictEqual(explain('Lemurs in 3 Steps', { config: cfg('yes') }).pattern, 'counted');
+}
+
 console.log('all tests passed');

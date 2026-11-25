@@ -165,6 +165,8 @@ function normalisePattern(raw, index) {
   });
   // A count in the title, the rendered {n}, selects this pattern on its own.
   if (raw.numbered === true) pattern.numbered = true;
+  // A scoring match on this pattern keeps the count from claiming the title ("How to ... in 3 Easy Steps").
+  if (raw.outranksCount === true) pattern.outranksCount = true;
   return pattern;
 }
 
@@ -346,7 +348,10 @@ function choosePattern(config, query, pick, chance) {
   query.forEach((_weight, term) => {
     if (counts.has(term)) counted = true;
   });
-  const numberedRows = counted ? rows.filter((row) => row.pattern.numbered === true) : [];
+  // With a count in the title, a pattern marked outranksCount that scored above minScore claims the title,
+  // and the count no longer selects the numbered pattern. Only those patterns compete.
+  const claimers = counted ? rows.filter((row) => row.pattern.outranksCount === true && row.score > minScore) : [];
+  const numberedRows = counted && !claimers.length ? rows.filter((row) => row.pattern.numbered === true) : [];
 
   const spread = config.patternSpread === undefined ? 0.2 : clamp01(config.patternSpread);
   let usedFallback = !rows.some((row) => row.score > minScore);
@@ -369,7 +374,9 @@ function choosePattern(config, query, pick, chance) {
     candidates.forEach((candidate) => { candidate.share = 1 / candidates.length; });
     best = pick(candidates, '|pattern').pattern;
   } else {
-    candidates = rows.filter((row) => row.score > minScore && row.score >= bestScore * spread);
+    const pool = claimers.length ? claimers : rows;
+    const poolBest = claimers.length ? Math.max(...claimers.map((row) => row.score)) : bestScore;
+    candidates = pool.filter((row) => row.score > minScore && row.score >= poolBest * spread);
     const total = candidates.reduce((sum, candidate) => sum + candidate.score, 0);
     candidates.forEach((candidate) => { candidate.share = candidate.score / total; });
     let roll = chance('|pattern');

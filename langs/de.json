@@ -102,7 +102,8 @@
     },
     {
       "id": "howto",
-      "triggers": ["einstieg", "meistert", "anleitung"],
+      "outranksCount": true,
+      "triggers": ["einstieg", "meistert", "anleitung", "schritt", "schritten", "meistern"],
       "verbs": ["erkläre", "ordne"],
       "objects": ["die Schritte in diesem Titel"],
       "voices": [
@@ -148,6 +149,56 @@
       "objects": ["was dieser Titel als neu nennt"],
       "voices": [
         { "id": "reporter", "name": "Reporter", "phrase": "in einem neutralen Bericht" }
+      ],
+      "templates": ["{verb} {object} {manner} und {voice}"]
+    },
+    {
+      "id": "method",
+      "triggers": ["methode", "methoden", "protokoll", "messen"],
+      "verbs": ["beschreibe", "lege dar"],
+      "objects": ["die Methode in diesem Titel"],
+      "voices": [
+        { "id": "methodiker", "name": "Methodiker", "phrase": "als sorgfältiger Methodiker" }
+      ],
+      "templates": ["{verb} {object} {manner} und {voice}"]
+    },
+    {
+      "id": "finding",
+      "triggers": ["befunde", "ergebnisse", "belege", "gefunden", "resultat"],
+      "verbs": ["berichte", "fasse zusammen"],
+      "objects": ["die Ergebnisse in diesem Titel"],
+      "voices": [
+        { "id": "forscher", "name": "Forscher", "phrase": "als sorgfältiger Forscher" }
+      ],
+      "templates": ["{verb} {object} {manner} und {voice}"]
+    },
+    {
+      "id": "survey",
+      "triggers": ["literatur", "literaturueberblick", "ueberblick", "veroeffentlicht"],
+      "verbs": ["fasse zusammen", "ordne ein"],
+      "objects": ["die Literatur in diesem Titel"],
+      "voices": [
+        { "id": "gutachter", "name": "Gutachter", "phrase": "als wissenschaftlicher Gutachter" }
+      ],
+      "templates": ["{verb} {object} {manner} und {voice}"]
+    },
+    {
+      "id": "case",
+      "triggers": ["fallstudie", "klinische", "klinisch", "fallnotizen", "darstellung"],
+      "verbs": ["stelle dar", "beschreibe"],
+      "objects": ["den Fall in diesem Titel"],
+      "voices": [
+        { "id": "kliniker", "name": "Kliniker", "phrase": "als sorgfältiger Kliniker" }
+      ],
+      "templates": ["{verb} {object} {manner} und {voice}"]
+    },
+    {
+      "id": "definition",
+      "triggers": ["definition", "definieren", "bedeutung", "bedeutet"],
+      "verbs": ["definiere", "erkläre"],
+      "objects": ["den Begriff in diesem Titel"],
+      "voices": [
+        { "id": "lexikograf", "name": "Lexikograf", "phrase": "als nüchterner Lexikograf" }
       ],
       "templates": ["{verb} {object} {manner} und {voice}"]
     },
