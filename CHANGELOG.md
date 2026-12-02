@@ -6,12 +6,14 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ### Added
 
+- Nine English patterns for software titles: `developer`, `testing`, `writing`, `operations`, `security`, `debugging`, `architecture`, `performance`, `migration`, with the personas Developer, QA tester, Technical writer, Operations engineer, Security reviewer, Troubleshooter, Software architect, Performance engineer and Maintainer.
 - `outranksCount` on a pattern. When the title has a count (`3`, `five`) and a trigger of an `outranksCount` pattern scores, the count no longer selects the `numbered` pattern. Only those patterns compete, by the usual spread rule, and `explain().score` is the cosine rather than `1`. The shipped `howto` pattern in `en`, `de` and `es` carries it, so `How to Master Lemurs in 3 Easy Steps`, `Lemurs in Two Easy Steps` and `3 Easy Steps to Getting Started with Lemurs` get Instructor, not List editor. `easy` is a `tips` trigger, and `tips` cannot take such a title because it is not a claimer. Titles with a count and no how-to word (`3 Things You Didn't Know About Lemurs`, `5 Tips for Lemurs`) are unchanged. A config without the flag behaves as before.
 - `de` `howto` triggers `schritt`, `schritten`, `meistern`, and `es` `howto` trigger `paso`, so quirky-slugger's "in {n} easy steps" titles in those languages match.
 - Five patterns for the scientific and academic title families quirky-slugger 2.0 writes, in `en`, `de` and `es`: `method` (Methodologist), `finding` (Researcher), `survey` (Scholar), `case` (Clinician) and `definition` (Lexicographer). Each sits before `default`, so the trigger-less fallback is still the last pattern.
 
 ### Changed
 
+- The English `review` pattern no longer triggers on `tested`. It folds to the same word as `testing`, so a testing title could get the critic. A title whose only review word was `tested` now falls back to another stance.
 - English trigger changes so those titles land on the right stance. `science` gains `mechanism`, `experiment` and `process`. `statistics` gains `measurement` and `quantitative`. `essentials` gains `introduction` and `overview`. `culture` loses `meaning`, which now belongs to `definition`. `case` does not use the word `case`, because `the case for` is an `opinion` title; it matches `clinical`, `presentation`, `diagnosis` and `prognosis`. These change the pattern, and so the persona, for titles that used those words. This is an output change for existing titles, so the next release is a minor, not a patch.
 
 ## [2.0.0] - 2026-11-17

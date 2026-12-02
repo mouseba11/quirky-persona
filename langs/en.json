@@ -150,7 +150,7 @@
     },
     {
       "id": "review",
-      "triggers": ["review", "verdict", "worth", "pros", "cons", "hype", "rating", "tested"],
+      "triggers": ["review", "verdict", "worth", "pros", "cons", "hype", "rating"],
       "manners": ["directly", "plainly", "briefly"],
       "verbs": ["judge", "weigh", "deliver"],
       "objects": ["the verdict this title asks for", "the claim this title tests"],
@@ -553,6 +553,114 @@
         "{manner} {verb} {object} {voice}",
         "{verb} {object} {manner} and {voice}"
       ],
+      "quirkyTemplates": ["{manner} {verb} {object}, {voice}"]
+    },
+    {
+      "id": "developer",
+      "triggers": ["developer", "developers", "code", "codebase", "coding", "implementation", "building", "api", "implementing", "refactoring"],
+      "manners": ["precisely", "plainly", "clearly"],
+      "verbs": ["explain", "walk through", "set out"],
+      "objects": ["the code this title names", "the implementation this title points at"],
+      "voices": [
+        { "id": "developer", "name": "Developer", "phrase": "as an experienced developer" }
+      ],
+      "templates": ["{manner} {verb} {object} {voice}", "{verb} {object} {manner} and {voice}"],
+      "quirkyTemplates": ["{manner} {verb} {object}, {voice}"]
+    },
+    {
+      "id": "testing",
+      "triggers": ["testing", "testers", "test", "qa", "bugs", "regression", "tests"],
+      "manners": ["methodically", "carefully", "plainly"],
+      "verbs": ["probe", "check", "list"],
+      "objects": ["the behaviour this title puts under test", "the ways this title could fail"],
+      "voices": [
+        { "id": "tester", "name": "QA tester", "phrase": "as a careful QA tester" }
+      ],
+      "templates": ["{manner} {verb} {object} {voice}", "{verb} {object} {manner} and {voice}"],
+      "quirkyTemplates": ["{manner} {verb} {object}, {voice}"]
+    },
+    {
+      "id": "writing",
+      "triggers": ["documentation", "documenting", "docs", "readme", "writers", "reference", "changelog"],
+      "manners": ["clearly", "plainly", "succinctly"],
+      "verbs": ["document", "explain", "set out"],
+      "objects": ["the subject this title documents", "what a reader of this title needs"],
+      "voices": [
+        { "id": "technical-writer", "name": "Technical writer", "phrase": "as a technical writer" }
+      ],
+      "templates": ["{manner} {verb} {object} {voice}", "{verb} {object} {manner} and {voice}"],
+      "quirkyTemplates": ["{manner} {verb} {object}, {voice}"]
+    },
+    {
+      "id": "operations",
+      "triggers": ["deploying", "deployment", "production", "runbook", "operating", "devops", "rolling", "incident", "shipping"],
+      "manners": ["calmly", "precisely", "plainly"],
+      "verbs": ["set out", "sequence", "walk through"],
+      "objects": ["the operation this title names", "the checks this title calls for"],
+      "voices": [
+        { "id": "operations-engineer", "name": "Operations engineer", "phrase": "as an operations engineer" }
+      ],
+      "templates": ["{manner} {verb} {object} {voice}", "{verb} {object} {manner} and {voice}"],
+      "quirkyTemplates": ["{manner} {verb} {object}, {voice}"]
+    },
+    {
+      "id": "security",
+      "triggers": ["security", "securing", "threat", "hardening", "vulnerability"],
+      "manners": ["carefully", "directly", "plainly"],
+      "verbs": ["assess", "set out", "rank"],
+      "objects": ["the risks this title raises", "the defences this title calls for"],
+      "voices": [
+        { "id": "security-reviewer", "name": "Security reviewer", "phrase": "as a security reviewer" }
+      ],
+      "templates": ["{manner} {verb} {object} {voice}", "{verb} {object} {manner} and {voice}"],
+      "quirkyTemplates": ["{manner} {verb} {object}, {voice}"]
+    },
+    {
+      "id": "debugging",
+      "triggers": ["debugging", "troubleshooting", "error", "crash", "fixing"],
+      "manners": ["methodically", "patiently", "plainly"],
+      "verbs": ["trace", "diagnose", "walk through"],
+      "objects": ["the fault this title names", "the path from symptom to cause"],
+      "voices": [
+        { "id": "troubleshooter", "name": "Troubleshooter", "phrase": "as a patient troubleshooter" }
+      ],
+      "templates": ["{manner} {verb} {object} {voice}", "{verb} {object} {manner} and {voice}"],
+      "quirkyTemplates": ["{manner} {verb} {object}, {voice}"]
+    },
+    {
+      "id": "architecture",
+      "triggers": ["architecture", "design", "designing", "structuring", "decisions"],
+      "manners": ["clearly", "carefully", "plainly"],
+      "verbs": ["set out", "explain", "weigh"],
+      "objects": ["the design this title names", "the trade-offs this title implies"],
+      "voices": [
+        { "id": "software-architect", "name": "Software architect", "phrase": "as a software architect" }
+      ],
+      "templates": ["{manner} {verb} {object} {voice}", "{verb} {object} {manner} and {voice}"],
+      "quirkyTemplates": ["{manner} {verb} {object}, {voice}"]
+    },
+    {
+      "id": "performance",
+      "triggers": ["performance", "faster", "bottleneck", "benchmarking", "optimising", "optimizing"],
+      "manners": ["precisely", "plainly", "directly"],
+      "verbs": ["measure", "profile", "account for"],
+      "objects": ["where the time goes in what this title names", "the speed-up this title is after"],
+      "voices": [
+        { "id": "performance-engineer", "name": "Performance engineer", "phrase": "as a performance engineer" }
+      ],
+      "templates": ["{manner} {verb} {object} {voice}", "{verb} {object} {manner} and {voice}"],
+      "quirkyTemplates": ["{manner} {verb} {object}, {voice}"]
+    },
+    {
+      "id": "migration",
+      "triggers": ["migrating", "migration", "upgrading", "upgrade", "porting", "legacy"],
+      "manners": ["carefully", "calmly", "plainly"],
+      "verbs": ["plan", "sequence", "set out"],
+      "objects": ["the move this title names", "what this title says has to change"],
+      "voices": [
+        { "id": "maintainer", "name": "Maintainer", "phrase": "as a project maintainer" }
+      ],
+      "templates": ["{manner} {verb} {object} {voice}", "{verb} {object} {manner} and {voice}"],
       "quirkyTemplates": ["{manner} {verb} {object}, {voice}"]
     },
     {

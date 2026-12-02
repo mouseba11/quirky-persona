@@ -249,6 +249,8 @@ Supplying `patterns` replaces the whole set and clears the shared templates unle
 
 Triggers are the words that show up in that kind of title, not the subject (`lemur`, `geometry`). A user can rewrite the title and the match still holds as long as one of those words, or a light variant of it (`compared`, `guides`, `histories`), remains. The `numbers` list does the same job for a pattern marked `numbered`: `3 Things You Didn't Know About Lemurs` and `Two Things You Didn't Know About Lemurs` are lists, because those strings are what slugger writes for `{n}`. `Lemurs 101` stays with essentials. The exception is a how-to title with a count: `How to Master Lemurs in 3 Easy Steps` and `Lemurs in Two Easy Steps` match `step`, and `howto` is marked `outranksCount`, so they get the instructor. `5 Tips for Lemurs` and `Top 5 Lemurs Picks` have no how-to word and stay lists. Patterns with an empty `triggers` array are the fallback.
 
+The English pack also has nine stances for software pages: Developer, QA tester, Technical writer, Operations engineer, Security reviewer, Troubleshooter, Software architect, Performance engineer and Maintainer. Unlike most, their triggers include a few subject words (`code`, `api`, `bugs`), so a title typed by hand still finds them.
+
 ### Voices
 
 ```json
