@@ -88,7 +88,7 @@ Defaults below come from `quirky-persona.config.json` (algorithm settings) and `
 | `quirkFactor` | `0.7` | 0..1. Chance that quirks mode adds the quirky lists. |
 | `stopWords` | see pack | strings. Dropped from the title before scoring, after `fold`. |
 | `numbers` | see pack | strings. Folded tokens that select a `numbered` pattern. English: `2`, `3`, `5`, `two`, `three`, `five`, `42`. |
-| `patterns` | 27 in English | The stances. German and Spanish packs are shorter demos. |
+| `patterns` | 41 in English | The stances. German and Spanish packs are shorter demos. |
 | `manners` | 8 strings | Shared `{manner}` plain pool. |
 | `quirkyManners` | 5 strings | Shared quirky manners. |
 | `verbs` | 8 strings | Shared `{verb}` plain pool. |
@@ -101,7 +101,7 @@ Defaults below come from `quirky-persona.config.json` (algorithm settings) and `
 | `quirkyTemplates` | 2 strings | Shared quirky shapes. May be empty. |
 | `locale` | `{ id, label }` | Ignored by the algorithm. The example site uses `label`. |
 
-English has one pattern per slugger title family (`history`, `comparison`, `connection`, `recipe`, `review`, `howto`, `list`, `explainer`, `opinion`, `news`, `portrait`, `place`, `nature`, `science`, `culture`, `society`, `statistics`, `sport`, `objects`, `food`, `health`, `tech`, `comfort`, `personal`, `essentials`, `tips`, `method`, `finding`, `survey`, `case`, `definition`) plus `default`, which has no triggers. Do not treat German or Spanish lengths as part of the contract. One pattern in every shipped pack has an empty `triggers` array.
+English has one pattern per slugger title family (`history`, `comparison`, `connection`, `recipe`, `review`, `howto`, `list`, `explainer`, `opinion`, `news`, `portrait`, `place`, `nature`, `science`, `culture`, `society`, `statistics`, `sport`, `objects`, `food`, `health`, `tech`, `comfort`, `personal`, `essentials`, `tips`, `method`, `finding`, `survey`, `case`, `definition`, `developer`, `testing`, `writing`, `operations`, `security`, `debugging`, `architecture`, `performance`, `migration`) plus `default`, which has no triggers. Do not treat German or Spanish lengths as part of the contract. One pattern in every shipped pack has an empty `triggers` array.
 
 ### 1.3 Normalisation of shared lists
 
